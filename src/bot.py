@@ -21,6 +21,8 @@ warnings.filterwarnings("ignore", message=".*per_message.*", category=PTBUserWar
 application = (
     ApplicationBuilder()
     .token(token())
+    .base_url("http://127.0.0.1:8081/bot")
+    .local_mode(True)
     .read_timeout(120)
     .write_timeout(120)
     .connect_timeout(30)
