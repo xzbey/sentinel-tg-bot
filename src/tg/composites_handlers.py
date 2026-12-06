@@ -50,11 +50,11 @@ async def send_composite(message, scene: Scene, title: str, bands: list[str]):
                                                  parse_mode=ParseMode.HTML,
                                                  do_quote=True)
 
-        len_tiff = len(geotiff) / (1024 * 1024)
-        if len_tiff > 50:
-            await photo_msg.reply_text(f"Документ слишком большой, размер: {len_tiff:.1f} МБ\n"
-                                       f"Уменьшите радиус/полигон или число каналов!")
-            return
+        # len_tiff = len(geotiff) / (1024 * 1024)
+        # if len_tiff > 50:
+        #     await photo_msg.reply_text(f"Документ слишком большой, размер: {len_tiff:.1f} МБ\n"
+        #                                f"Уменьшите радиус/полигон или число каналов!")
+        #     return
 
         gtiff_text = await message.reply_text("Отправка geotiff...")
         await photo_msg.reply_document(geotiff, 

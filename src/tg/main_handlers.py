@@ -201,17 +201,17 @@ async def do_search(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     parse_mode=ParseMode.HTML)
             await send_img_msg.delete()
 
-            len_tiff = len(geotiff) / (1024 * 1024)
-            if len_tiff > 50:
-                await photo_msg.reply_text(f"Документ слишком большой, размер: {len_tiff:.1f} МБ\n"
-                                        f"Уменьшите радиус или полигон!")
-            else:
-                send_doc_msg = await update.message.reply_text("Отправка geotiff...")
-                await photo_msg.reply_document(geotiff,
-                                               filename=f"{scene.metadata['id']}.tiff",
-                                               do_quote=True,
-                                               write_timeout=120)
-                await send_doc_msg.delete()
+            # len_tiff = len(geotiff) / (1024 * 1024)
+            # if len_tiff > 50:
+            #     await photo_msg.reply_text(f"Документ слишком большой, размер: {len_tiff:.1f} МБ\n"
+            #                             f"Уменьшите радиус или полигон!")
+            # else:
+            send_doc_msg = await update.message.reply_text("Отправка geotiff...")
+            await photo_msg.reply_document(geotiff,
+                                            filename=f"{scene.metadata['id']}.tiff",
+                                            do_quote=True,
+                                            write_timeout=120)
+            await send_doc_msg.delete()
         except Exception as e:
             logger.exception(f"Ошибка отправки файла/фото {str(e)}")
             await update.message.reply_text("Возникла непредвиденная ошибка при отправке файла!")

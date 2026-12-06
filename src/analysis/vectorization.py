@@ -27,9 +27,9 @@ def vectorization(array: ndarray, transform: Affine, crs: CRS) -> BytesIO:
     buf = BytesIO()
     gpf.to_file(buf, driver="GPKG")
 
-    size = len(buf.getvalue()) / (1024 * 1024)
-    if size > 50:
-        raise VectorizationError("Файл слишком большой!")
+    # size = len(buf.getvalue()) / (1024 * 1024)
+    # if size > 50:
+    #     raise VectorizationError("Файл слишком большой!")
 
     buf.seek(0)
     return buf
