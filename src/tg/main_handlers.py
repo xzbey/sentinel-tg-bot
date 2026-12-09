@@ -5,6 +5,7 @@ from telegram.error import TelegramError
 
 import html
 import asyncio
+from pathlib import Path
 
 from analysis.parse import parse_file
 from analysis.export import make_preview, make_geotiff
@@ -46,7 +47,12 @@ async def get_file_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     try:
         tg_file = await doc.get_file()
-        data = await asyncio.to_thread(parse_file, await tg_file.download_as_bytearray())
+        file_path = tg_file.file_path
+        marker = "/var/lib/telegram-bot-api"
+        if marker in file_path:
+            file_path = file_path[file_path.index(marker):]
+        raw_data = await asyncio.to_thread(lambda: bytearray(Path(file_path).read_bytes()))
+        data = await asyncio.to_thread(parse_file, raw_data)
 
         context.user_data.clear()
         match data["state"]:
@@ -59,8 +65,9 @@ async def get_file_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 context.user_data["geometry"] = data["geometry"]
                 return await ask_date(update, context)
 
-    except TelegramError:
+    except TelegramError as e:
         await update.message.reply_text("Не удалось скачать файл, попробуйте еще раз")
+        logger.exception(f"Ошибка get_file: {e}")
         return END
     except ParseError as e:
         await update.message.reply_text(str(e))
